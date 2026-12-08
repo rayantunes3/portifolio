@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>r★y — Ray Antunes Laurindo | Design & Audiovisual</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf9fd;
+      --surface: #ffffff;
+      --surface-alt: #f4f0fc;
+      --border: #e8e2f4;
+      --border-strong: #d4c8ec;
+      --text: #171321;
+      --text-muted: #5c556e;
+      --purple: #7c3aed;
+      --purple-dark: #5b21b6;
+      --purple-soft: #ede9fe;
+      --purple-glow: rgba(124, 58, 237, 0.12);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 10px 30px -12px rgba(34, 18, 68, 0.08);
+      --max-w: 1080px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 249, 253, 0.86);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    /* Assinatura artística r★y */
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.75rem;
+      letter-spacing: -0.04em;
+      color: var(--text);
+      line-height: 1;
+    }
+
+    .brand-star {
+      width: 22px;
+      height: 22px;
+      color: var(--purple);
+      transform: translateY(-1px);
+      transition: transform 0.35s ease;
+    }
+
+    .brand-logo:hover .brand-star {
+      transform: translateY(-1px) rotate(36deg) scale(1.08);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--purple);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--purple);
+      color: #fff;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--purple);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--purple-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--purple);
+      color: var(--purple);
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.82rem;
+    }
+
+    /* ===== LAYOUT ===== */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section {
+      padding: 72px 0;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--purple);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      max-width: 560px;
+      font-size: 0.96rem;
+      margin-top: 8px;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      padding: 76px 0 64px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--purple-soft);
+      color: var(--purple-dark);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--purple);
+      box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.2);
+    }
+
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.3rem, 5vw, 3.6rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.06;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 .accent {
+      color: var(--purple);
+    }
+
+    .hero-role {
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .hero-bio {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 580px;
+      margin-bottom: 26px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Foto Real Placeholder */
+    .photo-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .photo-frame {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      border-radius: 16px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #f3eefe 0%, #e4d8fc 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      color: var(--purple-dark);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      inset: 0;
+    }
+
+    .photo-placeholder-text {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .photo-badge {
+      position: absolute;
+      bottom: 26px;
+      left: 26px;
+      right: 26px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      z-index: 2;
+    }
+
+    /* ===== PORTFOLIO ===== */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--purple);
+      color: var(--purple);
+    }
+
+    .filter-btn.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+      border-color: var(--border-strong);
+    }
+
+    .project-card.hidden {
+      display: none;
+    }
+
+    .project-thumb {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: linear-gradient(135deg, #f5f1fe 0%, #ebe3fc 100%);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .project-thumb.nda-thumb {
+      background: linear-gradient(135deg, #1b1429 0%, #341d63 100%);
+      color: #fff;
+    }
+
+    .project-thumb img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .thumb-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--purple-dark);
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+
+    .nda-thumb .thumb-placeholder {
+      color: #e9d5ff;
+    }
+
+    .cat-tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--purple-dark);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      z-index: 2;
+    }
+
+    .nda-tag {
+      background: rgba(124, 58, 237, 0.25);
+      color: #f3e8ff;
+      border-color: rgba(233, 213, 255, 0.3);
+    }
+
+    .project-body {
+      padding: 22px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .project-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .project-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    .project-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .tool-pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .project-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--purple);
+    }
+
+    .project-link:hover {
+      color: var(--purple-dark);
+      text-decoration: underline;
+    }
+
+    .nda-note {
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ===== CURRÍCULO ===== */
+    .resume-section {
+      border-top: 1px solid var(--border);
+    }
+
+    .resume-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .block-label {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .block-label::before {
+      content: '';
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      background: var(--purple);
+      display: inline-block;
+    }
+
+    .exp-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .exp-role {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .exp-company {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--purple);
+    }
+
+    .exp-date {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .exp-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .exp-list li {
+      position: relative;
+      padding-left: 16px;
+    }
+
+    .exp-list li::before {
+      content: '✦';
+      position: absolute;
+      left: 0;
+      color: var(--purple);
+      font-size: 0.72rem;
+      top: 2px;
+    }
+
+    .exp-list strong {
+      color: var(--text);
+    }
+
+    /* Menção Honrosa */
+    .honorable-box {
+      background: var(--surface-alt);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 18px 20px;
+      margin-top: 8px;
+    }
+
+    .honorable-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--purple-dark);
+      margin-bottom: 10px;
+    }
+
+    .honorable-item {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .honorable-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .honorable-item strong {
+      color: var(--text);
+    }
+
+    /* Sidebar */
+    .side-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    .skill-group {
+      margin-bottom: 16px;
+    }
+
+    .skill-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .skill-group-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--purple-dark);
+      margin-bottom: 8px;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .skill-tag {
+      font-size: 0.82rem;
+      font-weight: 500;
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .edu-item {
+      margin-bottom: 14px;
+    }
+
+    .edu-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .edu-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .edu-meta {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .edu-note {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .info-list strong {
+      color: var(--text);
+    }
+
+    /* ===== CONTATO / FOOTER ===== */
+    .contact-banner {
+      background: linear-gradient(135deg, #1b1429 0%, #371d68 100%);
+      color: #fff;
+      border-radius: 24px;
+      padding: 44px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .contact-banner h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.1rem);
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
+
+    .contact-banner p {
+      color: #d8ccf2;
+      max-width: 520px;
+      font-size: 0.95rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-light {
+      background: #fff;
+      color: #1b1429;
+    }
+
+    .btn-light:hover {
+      background: #f3e8ff;
+    }
+
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-ghost-light:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    footer {
+      padding: 32px 0 48px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* ===== RESPONSIVO ===== */
+    @media (max-width: 860px) {
+      .hero-grid,
+      .resume-grid,
+      .portfolio-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 44px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .photo-card {
+        max-width: 340px;
+        margin: 0 auto;
+      }
+    }
+
+    /* ===== ESTILO PARA IMPRESSÃO / EXPORTAR PDF ===== */
+    @media print {
+      body {
+        background: #fff;
+        color: #111;
+        font-size: 10.5pt;
+        line-height: 1.45;
+      }
+
+      .navbar,
+      .filter-bar,
+      .hero-cta,
+      .photo-card,
+      .portfolio-section,
+      .contact-section,
+      footer,
+      .no-print {
+        display: none !important;
+      }
+
+      section {
+        padding: 12px 0;
+      }
+
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .hero h1 {
+        font-size: 22pt;
+        margin-bottom: 4px;
+      }
+
+      .status-pill {
+        display: none;
+      }
+
+      .resume-grid {
+        grid-template-columns: 1.5fr 0.8fr;
+        gap: 20px;
+      }
+
+      .exp-card,
+      .side-card,
+      .honorable-box {
+        box-shadow: none;
+        break-inside: avoid;
+        padding: 12px 14px;
+        margin-bottom: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== BARRA DE NAVEGAÇÃO ===== -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <!-- Assinatura artística "r★y" (estrela no lugar do A) -->
+      <a href="#topo" class="brand-logo" aria-label="Ray Antunes Laurindo">
+        <span>r</span>
+        <svg class="brand-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 1.5L14.9 8.6L22.5 9.3L16.7 14.3L18.5 21.8L12 17.8L5.5 21.8L7.3 14.3L1.5 9.3L9.1 8.6L12 1.5Z"/>
+        </svg>
+        <span>y</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#portfolio" data-i18n="nav_portfolio">Portfólio</a>
+        <a href="#curriculo" data-i18n="nav_resume">Currículo</a>
+        <a href="#contato" data-i18n="nav_contact">Contato</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-toggle" role="group" aria-label="Idioma">
+          <button class="lang-btn active" data-lang="pt" onclick="setLang('pt')">PT</button>
+          <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="window.print()" data-i18n="btn_pdf">
+          ↓ Baixar PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- ===== HERO / APRESENTAÇÃO ===== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            <span data-i18n="hero_status">Disponível para novas oportunidades • Aceito mudança</span>
+          </div>
+
+          <h1>Ray Antunes <span class="accent">Laurindo</span></h1>
+          <p class="hero-role" data-i18n="hero_role">Design Gráfico • Audiovisual &amp; Edição de Vídeo</p>
+          <p class="hero-bio" data-i18n="hero_bio">
+            Criativo com base prática em produção audiovisual, design gráfico e cobertura de eventos em tempo real. Atuo da captação à pós-produção de vídeos, edição de podcasts e criação de peças digitais alinhadas à identidade visual — unindo estética minimalista, agilidade e olhar voltado para Design.
+          </p>
+
+          <div class="hero-meta">
+            <span>📍 Içara, SC <span data-i18n="hero_relocate">(Disponível para mudança)</span></span>
+            <span>✉️ <a href="mailto:rayantunes3@gmail.com">rayantunes3@gmail.com</a></span>
+            <span>📱 <a href="https://wa.me/5548996569103" target="_blank" rel="noopener">(48) 99656-9103</a></span>
+          </div>
+
+          <div class="hero-cta">
+            <a href="#portfolio" class="btn btn-primary" data-i18n="cta_portfolio">Ver Portfólio</a>
+            <!-- TROQUE OS LINKS DO LINKEDIN E BEHANCE ABAIXO -->
+            <a href="https://www.behance.net/SEU-USUARIO" target="_blank" rel="noopener" class="btn btn-outline">Behance ↗</a>
+            <a href="https://www.linkedin.com/in/SEU-USUARIO" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn ↗</a>
+            <button class="btn btn-outline" onclick="window.print()" data-i18n="cta_pdf">Currículo em PDF</button>
+          </div>
+        </div>
+
+        <!-- ESPAÇO PARA SUA FOTO REAL -->
+        <div class="photo-card">
+          <div class="photo-frame">
+            <!--
+              COMO COLOCAR SUA FOTO REAL:
+              1. Salve sua foto na mesma pasta deste arquivo HTML (ex: foto-ray.jpg).
+              2. Apague os sinais de comentário abaixo e troque "foto-ray.jpg" pelo nome da sua imagem.
+            -->
+            <!-- <img src="foto-ray.jpg" alt="Foto de Ray Antunes Laurindo" /> -->
+
+            <div class="photo-placeholder-text">
+              <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/>
+              </svg>
+              <strong data-i18n="photo_title">Sua foto real aqui</strong>
+              <span style="font-size:0.8rem; opacity:0.8;" data-i18n="photo_hint">Substitua no código por foto-ray.jpg</span>
+            </div>
+          </div>
+          <div class="photo-badge">
+            <strong style="font-family:'Space Grotesk', sans-serif;">r★y</strong>
+            <span style="color:var(--text-muted);" data-i18n="photo_caption">Design &amp; Audiovisual</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PORTFÓLIO VISUAL ===== -->
+    <section id="portfolio" class="portfolio-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">★ <span data-i18n="port_eyebrow">Vitrine Visual</span></div>
+            <h2 class="section-title" data-i18n="port_title">Portfólio Selecionado</h2>
+            <p class="section-subtitle" data-i18n="port_subtitle">
+              Projetos de audiovisual, cobertura de eventos e design gráfico desenvolvidos na Betha Sistemas e criações autorais.
+            </p>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filtrar projetos">
+            <button class="filter-btn active" onclick="filterProjects('all', this)" data-i18n="filter_all">Todos</button>
+            <button class="filter-btn" onclick="filterProjects('audiovisual', this)" data-i18n="filter_av">Audiovisual</button>
+            <button class="filter-btn" onclick="filterProjects('design', this)" data-i18n="filter_design">Design</button>
+          </div>
+        </div>
+
+        <div class="portfolio-grid">
+
+          <!-- PROJETO 1: BETHACAST -->
+          <article class="project-card" data-category="audiovisual">
+            <div class="project-thumb">
+              <span class="cat-tag" data-i18n="tag_av">Audiovisual</span>
+              <!-- <img src="capa-bethacast.jpg" alt="Bethacast" /> -->
+              <div class="thumb-placeholder">
+                <span>🎙️</span>
+                <span data-i18n="ph_bethacast">Capa / Print da playlist do Bethacast</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title" data-i18n="p1_title">Bethacast — Podcast Corporativo</h3>
+              <p class="project-desc" data-i18n="p1_desc">
+                Responsável pela edição e finalização dos episódios e cortes do podcast oficial da Betha Sistemas, incluindo gravação em viagem a trabalho para outro estado.
+              </p>
+              <div class="project-tools">
+                <span class="tool-pill">CapCut</span>
+                <span class="tool-pill">Adobe Premiere</span>
+                <span class="tool-pill" data-i18n="tool_audio">Edição de Áudio</span>
+              </div>
+              <div class="project-footer">
+                <!-- COLE AQUI O LINK DA PLAYLIST DO YOUTUBE / SPOTIFY -->
+                <a href="https://youtube.com/playlist?list=COLE-AQUI" target="_blank" rel="noopener" class="project-link" data-i18n="link_playlist">
+                  Ver playlist completa ↗
+                </a>
+                <span style="color:var(--text-muted); font-size:0.78rem;">YouTube / Spotify</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJETO 2: REELS & VÍDEOS -->
+          <article class="project-card" data-category="audiovisual">
+            <div class="project-thumb">
+              <span class="cat-tag" data-i18n="tag_av">Audiovisual</span>
+              <!-- <img src="capa-reels.jpg" alt="Reels e Vídeos" /> -->
+              <div class="thumb-placeholder">
+                <span>🎬</span>
+                <span data-i18n="ph_reels">Thumbnail dos Reels / Vídeos institucionais</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title" data-i18n="p2_title">Reels, Campanhas &amp; Institucionais</h3>
+              <p class="project-desc" data-i18n="p2_desc">
+                Captação, apoio em roteiro e pós-produção de vídeos curtos e campanhas digitais para Instagram e YouTube, mantendo ritmo dinâmico e padrão visual da marca.
+              </p>
+              <div class="project-tools">
+                <span class="tool-pill">CapCut</span>
+                <span class="tool-pill">After Effects</span>
+                <span class="tool-pill">Reels / Shorts</span>
+              </div>
+              <div class="project-footer">
+                <!-- COLE AQUI O LINK DO REEL OU PLAYLIST -->
+                <a href="https://www.instagram.com/COLE-O-LINK-AQUI" target="_blank" rel="noopener" class="project-link" data-i18n="link_watch">
+                  Assistir seleção ↗
+                </a>
+                <span style="color:var(--text-muted); font-size:0.78rem;">Instagram / YouTube</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJETO 3: COBERTURA DE EVENTOS & FOTOGRAFIA (COM AS FOTOS DA PALOMA) -->
+          <article class="project-card" data-category="audiovisual">
+            <div class="project-thumb">
+              <span class="cat-tag" data-i18n="tag_av">Audiovisual</span>
+              <!-- <img src="foto-evento-ceo.jpg" alt="Cobertura de Eventos" /> -->
+              <div class="thumb-placeholder">
+                <span>📸</span>
+                <span data-i18n="ph_events">Espaço para fotos de eventos (incl. CEO)</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title" data-i18n="p3_title">Cobertura de Eventos &amp; Fotografia (Real-Time)</h3>
+              <p class="project-desc" data-i18n="p3_desc">
+                Registros fotográficos e audiovisuais de eventos internos e externos — incluindo registros executivos e condução solo em tempo real (captação, edição rápida e publicação durante o evento).
+              </p>
+              <div class="project-tools">
+                <span class="tool-pill" data-i18n="tool_photo">Fotografia</span>
+                <span class="tool-pill">Real-Time</span>
+                <span class="tool-pill" data-i18n="tool_capture">Captação Solo</span>
+              </div>
+              <div class="project-footer">
+                <!-- COLE AQUI O LINK DA GALERIA / BEHANCE QUANDO RECEBER AS FOTOS -->
+                <a href="#contato" class="project-link" data-i18n="link_gallery">
+                  Galeria em atualização ↗
+                </a>
+                <span style="color:var(--text-muted); font-size:0.78rem;" data-i18n="status_soon">Em breve</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJETO 4: DESIGN — NOVA MARCA & SOCIAL MEDIA -->
+          <article class="project-card" data-category="design">
+            <div class="project-thumb">
+              <span class="cat-tag" data-i18n="tag_design">Design</span>
+              <!-- <img src="capa-design-social.jpg" alt="Design para Redes Sociais" /> -->
+              <div class="thumb-placeholder">
+                <span>🎨</span>
+                <span data-i18n="ph_social">Mockup de carrosséis e peças da nova marca</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title" data-i18n="p4_title">Nova Marca &amp; Design para Redes Sociais</h3>
+              <p class="project-desc" data-i18n="p4_desc">
+                Participação na entrega da nova identidade visual da Betha Sistemas e criação de carrosséis, banners e thumbnails com rigoroso alinhamento ao manual da marca.
+              </p>
+              <div class="project-tools">
+                <span class="tool-pill">Photoshop</span>
+                <span class="tool-pill">Illustrator</span>
+                <span class="tool-pill">Branding</span>
+              </div>
+              <div class="project-footer">
+                <!-- COLE AQUI O LINK DO POST NO INSTAGRAM OU PROJETO NO BEHANCE -->
+                <a href="https://www.behance.net/SEU-USUARIO" target="_blank" rel="noopener" class="project-link" data-i18n="link_behance">
+                  Ver peças no Behance ↗
+                </a>
+                <span style="color:var(--text-muted); font-size:0.78rem;">Behance / Instagram</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJETO 5: DESIGN — APRESENTAÇÕES & FLYERS -->
+          <article class="project-card" data-category="design">
+            <div class="project-thumb">
+              <span class="cat-tag" data-i18n="tag_design">Design</span>
+              <!-- <img src="capa-apresentacoes.jpg" alt="Apresentações e Flyers" /> -->
+              <div class="thumb-placeholder">
+                <span>📐</span>
+                <span data-i18n="ph_decks">Preview de apresentações, banners e flyers</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title" data-i18n="p5_title">Apresentações Corporativas &amp; Materiais Gráficos</h3>
+              <p class="project-desc" data-i18n="p5_desc">
+                Desenvolvimento de apresentações institucionais, adaptação de flyers e desdobramento de peças digitais e offline a partir de briefings criativos.
+              </p>
+              <div class="project-tools">
+                <span class="tool-pill">Photoshop</span>
+                <span class="tool-pill">Illustrator</span>
+                <span class="tool-pill" data-i18n="tool_layout">Diagramação</span>
+              </div>
+              <div class="project-footer">
+                <a href="https://www.behance.net/SEU-USUARIO" target="_blank" rel="noopener" class="project-link" data-i18n="link_behance">
+                  Ver peças no Behance ↗
+                </a>
+                <span style="color:var(--text-muted); font-size:0.78rem;">Behance</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJETO 6: PROJETO CONFIDENCIAL (NDA) -->
+          <article class="project-card" data-category="audiovisual">
+            <div class="project-thumb nda-thumb">
+              <span class="cat-tag nda-tag" data-i18n="tag_nda">🔒 Confidencial (NDA)</span>
+              <div class="thumb-placeholder">
+                <span style="font-size:1.5rem;">✦</span>
+                <strong style="color:#fff;" data-i18n="ph_nda_title">Iniciativa Inovadora Interna</strong>
+                <span style="font-size:0.78rem; opacity:0.85;" data-i18n="ph_nda_sub">Material protegido • Detalhes em entrevista</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title" data-i18n="p6_title">Projeto Audiovisual Inovador em Prazo Recorde</h3>
+              <p class="project-desc" data-i18n="p6_desc">
+                Condução ponta a ponta de uma iniciativa inovadora sob prazo extremamente reduzido — envolvendo gravação, edição completa e criação de trilha sonora original. Por questões de confidencialidade, o vídeo não pode ser exibido publicamente, mas posso detalhar o processo criativo em conversa.
+              </p>
+              <div class="project-tools">
+                <span class="tool-pill" data-i18n="tool_direction">Gravação &amp; Edição</span>
+                <span class="tool-pill" data-i18n="tool_soundtrack">Trilha Original</span>
+                <span class="tool-pill" data-i18n="tool_fast">Prazo Recorde</span>
+              </div>
+              <div class="project-footer">
+                <span class="nda-note" data-i18n="nda_footer">🔒 Sem exibição pública • Disponível para conversa</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CURRÍCULO ===== -->
+    <section id="curriculo" class="resume-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">★ <span data-i18n="cv_eyebrow">Trajetória</span></div>
+            <h2 class="section-title" data-i18n="cv_title">Currículo</h2>
+          </div>
+          <button class="btn btn-outline btn-sm no-print" onclick="window.print()" data-i18n="btn_print">
+            Imprimir / Salvar em PDF
+          </button>
+        </div>
+
+        <div class="resume-grid">
+          <!-- COLUNA ESQUERDA: EXPERIÊNCIA -->
+          <div>
+            <h3 class="block-label" data-i18n="exp_heading">Experiência em Destaque</h3>
+
+            <div class="exp-card">
+              <div class="exp-header">
+                <div>
+                  <div class="exp-role" data-i18n="exp1_role">Produção Audiovisual &amp; Design Gráfico</div>
+                  <div class="exp-company">Betha Sistemas <span style="font-weight:400; color:var(--text-muted);" data-i18n="exp1_dept">(Equipe de Comunicação &amp; Criação)</span></div>
+                </div>
+                <span class="exp-date" data-i18n="exp1_date">Mar 2025 – Nov 2026</span>
+              </div>
+              <ul class="exp-list">
+                <li data-i18n="exp1_b1"><strong>Produção e Edição de Vídeo:</strong> Captação, apoio em roteiro e pós-produção de vídeos institucionais, campanhas e Reels (média de 1 a 2 vídeos semanais).</li>
+                <li data-i18n="exp1_b2"><strong>Bethacast (Podcast):</strong> Responsável pela edição e finalização de episódios sob demanda (até 2 por semana em períodos de gravação), incluindo viagem a trabalho para outro estado pelo projeto.</li>
+                <li data-i18n="exp1_b3"><strong>Cobertura de Eventos &amp; Fotografia:</strong> Registros fotográficos e audiovisuais de eventos internos e externos, incluindo operação solo em tempo real (captação, edição ágil e publicação imediata).</li>
+                <li data-i18n="exp1_b4"><strong>Design Gráfico &amp; Nova Marca:</strong> Criação e desdobramento de carrosséis, banners, thumbnails, apresentações corporativas e flyers em Photoshop e Illustrator, além de participação direta na entrega da nova marca da empresa.</li>
+                <li data-i18n="exp1_b5"><strong>Entrega em Prazo Recorde:</strong> Execução completa de projeto audiovisual inovador — da captação e edição à criação de trilha sonora original — sob prazo reduzido.</li>
+              </ul>
+            </div>
+
+            <div class="exp-card">
+              <div class="exp-header">
+                <div>
+                  <div class="exp-role" data-i18n="exp2_role">Jovem Aprendiz — Apoio Criativo &amp; Administrativo</div>
+                  <div class="exp-company">Librelato S.A Implementos Rodoviários</div>
+                </div>
+                <span class="exp-date" data-i18n="exp2_date">Abr 2015 – Set 2017</span>
+              </div>
+              <ul class="exp-list">
+                <li data-i18n="exp2_b1">Apoio às rotinas administrativas e demandas de comunicação interna/externa, integrando formação prática e teórica em parceria com o SENAI.</li>
+              </ul>
+            </div>
+
+            <!-- MENÇÃO HONROSA -->
+            <div class="honorable-box">
+              <div class="honorable-title" data-i18n="hon_title">★ Menção Honrosa — Outras Vivências</div>
+              <p class="honorable-item" data-i18n="hon_riachuelo">
+                <strong>Riachuelo</strong> (Nov 2024 – Fev 2025) — Atendimento ao público e relacionamento com clientes, fortalecendo comunicação e escuta ativa.
+              </p>
+              <p class="honorable-item" data-i18n="hon_cristal">
+                <strong>Cristal Copo</strong> (Fev 2018 – Out 2024) — Rotinas de produção, logística e apoio em televendas, construindo disciplina, organização e trabalho em equipe.
+              </p>
+            </div>
+          </div>
+
+          <!-- COLUNA DIREITA: SKILLS, FORMAÇÃO, INFO -->
+          <div>
+            <h3 class="block-label" data-i18n="skills_heading">Ferramentas &amp; Habilidades</h3>
+            <div class="side-card">
+              <div class="skill-group">
+                <div class="skill-group-title" data-i18n="sk_design">Design Gráfico</div>
+                <div class="skill-tags">
+                  <span class="skill-tag">Adobe Photoshop</span>
+                  <span class="skill-tag">Adobe Illustrator</span>
+                  <span class="skill-tag" data-i18n="sk_brand">Identidade Visual</span>
+                  <span class="skill-tag" data-i18n="sk_social">Carrosséis &amp; Banners</span>
+                  <span class="skill-tag" data-i18n="sk_decks">Apresentações</span>
+                </div>
+              </div>
+
+              <div class="skill-group">
+                <div class="skill-group-title" data-i18n="sk_av">Audiovisual &amp; Vídeo</div>
+                <div class="skill-tags">
+                  <span class="skill-tag" data-i18n="sk_capcut">CapCut (Avançado)</span>
+                  <span class="skill-tag" data-i18n="sk_pr">Premiere (Básico)</span>
+                  <span class="skill-tag" data-i18n="sk_ae">After Effects (Básico)</span>
+                  <span class="skill-tag" data-i18n="sk_ev">Eventos em Tempo Real</span>
+                  <span class="skill-tag" data-i18n="sk_pod">Edição de Podcasts</span>
+                  <span class="skill-tag" data-i18n="sk_photo">Fotografia de Eventos</span>
+                </div>
+              </div>
+            </div>
+
+            <h3 class="block-label" data-i18n="edu_heading">Formação</h3>
+            <div class="side-card">
+              <div class="edu-item">
+                <div class="edu-title" data-i18n="edu1_title">Técnico em Administração</div>
+                <div class="edu-meta">CEDUP • <span data-i18n="edu1_date">Fev 2023 – Jul 2024</span></div>
+              </div>
+              <div class="edu-note" data-i18n="edu_hon">
+                <strong>Menção honrosa:</strong> Técnico em Massoterapia — UNESC (2021 – 2022).<br />
+                <strong>Próximo passo:</strong> Direcionamento acadêmico para Graduação em Design.
+              </div>
+            </div>
+
+            <h3 class="block-label" data-i18n="info_heading">Informações Adicionais</h3>
+            <div class="side-card">
+              <ul class="info-list">
+                <li data-i18n="info_lang"><strong>Idiomas:</strong> Português (Nativo) • Inglês (Intermediário)</li>
+                <li data-i18n="info_loc"><strong>Localização:</strong> Içara – SC (Disponibilidade para mudança)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTATO ===== -->
+    <section id="contato" class="contact-section">
+      <div class="container">
+        <div class="contact-banner">
+          <div>
+            <h2 data-i18n="contact_title">Vamos criar algo juntos?</h2>
+            <p data-i18n="contact_desc">
+              Estou aberto a oportunidades em Design Gráfico, Audiovisual e Edição de Vídeo — presencial (com disponibilidade para mudança), híbrido ou remoto.
+            </p>
+          </div>
+          <div class="contact-links">
+            <a href="mailto:rayantunes3@gmail.com" class="btn btn-light">✉️ E-mail</a>
+            <a href="https://wa.me/5548996569103" target="_blank" rel="noopener" class="btn btn-ghost-light">WhatsApp ↗</a>
+            <a href="https://www.behance.net/SEU-USUARIO" target="_blank" rel="noopener" class="btn btn-ghost-light">Behance ↗</a>
+            <a href="https://www.linkedin.com/in/SEU-USUARIO" target="_blank" rel="noopener" class="btn btn-ghost-light">LinkedIn ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 <strong style="color:var(--purple);">r★y</strong> — Ray Antunes Laurindo. <span data-i18n="footer_note">Design &amp; Audiovisual.</span>
+    </div>
+  </footer>
+
+  <!-- ===== SCRIPT: FILTRO DO PORTFÓLIO + TRADUÇÃO PT / EN ===== -->
+  <script>
+    function filterProjects(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.project-card').forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    const translations = {
+      pt: {
+        nav_portfolio: "Portfólio",
+        nav_resume: "Currículo",
+        nav_contact: "Contato",
+        btn_pdf: "↓ Baixar PDF",
+        hero_status: "Disponível para novas oportunidades • Aceito mudança",
+        hero_role: "Design Gráfico • Audiovisual & Edição de Vídeo",
+        hero_bio: "Criativo com base prática em produção audiovisual, design gráfico e cobertura de eventos em tempo real. Atuo da captação à pós-produção de vídeos, edição de podcasts e criação de peças digitais alinhadas à identidade visual — unindo estética minimalista, agilidade e olhar voltado para Design.",
+        hero_relocate: "(Disponível para mudança)",
+        cta_portfolio: "Ver Portfólio",
+        cta_pdf: "Currículo em PDF",
+        photo_title: "Sua foto real aqui",
+        photo_hint: "Substitua no código por foto-ray.jpg",
+        photo_caption: "Design & Audiovisual",
+        port_eyebrow: "Vitrine Visual",
+        port_title: "Portfólio Selecionado",
+        port_subtitle: "Projetos de audiovisual, cobertura de eventos e design gráfico desenvolvidos na Betha Sistemas e criações autorais.",
+        filter_all: "Todos",
+        filter_av: "Audiovisual",
+        filter_design: "Design",
+        tag_av: "Audiovisual",
+        tag_design: "Design",
+        tag_nda: "🔒 Confidencial (NDA)",
+        ph_bethacast: "Capa / Print da playlist do Bethacast",
+        p1_title: "Bethacast — Podcast Corporativo",
+        p1_desc: "Responsável pela edição e finalização dos episódios e cortes do podcast oficial da Betha Sistemas, incluindo gravação em viagem a trabalho para outro estado.",
+        tool_audio: "Edição de Áudio",
+        link_playlist: "Ver playlist completa ↗",
+        ph_reels: "Thumbnail dos Reels / Vídeos institucionais",
+        p2_title: "Reels, Campanhas & Institucionais",
+        p2_desc: "Captação, apoio em roteiro e pós-produção de vídeos curtos e campanhas digitais para Instagram e YouTube, mantendo ritmo dinâmico e padrão visual da marca.",
+        link_watch: "Assistir seleção ↗",
+        ph_events: "Espaço para fotos de eventos (incl. CEO)",
+        p3_title: "Cobertura de Eventos & Fotografia (Real-Time)",
+        p3_desc: "Registros fotográficos e audiovisuais de eventos internos e externos — incluindo registros executivos e condução solo em tempo real (captação, edição rápida e publicação durante o evento).",
+        tool_photo: "Fotografia",
+        tool_capture: "Captação Solo",
+        link_gallery: "Galeria em atualização ↗",
+        status_soon: "Em breve",
+        ph_social: "Mockup de carrosséis e peças da nova marca",
+        p4_title: "Nova Marca & Design para Redes Sociais",
+        p4_desc: "Participação na entrega da nova identidade visual da Betha Sistemas e criação de carrosséis, banners e thumbnails com rigoroso alinhamento ao manual da marca.",
+        link_behance: "Ver peças no Behance ↗",
+        ph_decks: "Preview de apresentações, banners e flyers",
+        p5_title: "Apresentações Corporativas & Materiais Gráficos",
+        p5_desc: "Desenvolvimento de apresentações institucionais, adaptação de flyers e desdobramento de peças digitais e offline a partir de briefings criativos.",
+        tool_layout: "Diagramação",
+        ph_nda_title: "Iniciativa Inovadora Interna",
+        ph_nda_sub: "Material protegido • Detalhes em entrevista",
+        p6_title: "Projeto Audiovisual Inovador em Prazo Recorde",
+        p6_desc: "Condução ponta a ponta de uma iniciativa inovadora sob prazo extremamente reduzido — envolvendo gravação, edição completa e criação de trilha sonora original. Por questões de confidencialidade, o vídeo não pode ser exibido publicamente, mas posso detalhar o processo criativo em conversa.",
+        tool_direction: "Gravação & Edição",
+        tool_soundtrack: "Trilha Original",
+        tool_fast: "Prazo Recorde",
+        nda_footer: "🔒 Sem exibição pública • Disponível para conversa",
+        cv_eyebrow: "Trajetória",
+        cv_title: "Currículo",
+        btn_print: "Imprimir / Salvar em PDF",
+        exp_heading: "Experiência em Destaque",
+        exp1_role: "Produção Audiovisual & Design Gráfico",
+        exp1_dept: "(Equipe de Comunicação & Criação)",
+        exp1_date: "Mar 2025 – Nov 2026",
+        exp1_b1: "<strong>Produção e Edição de Vídeo:</strong> Captação, apoio em roteiro e pós-produção de vídeos institucionais, campanhas e Reels (média de 1 a 2 vídeos semanais).",
+        exp1_b2: "<strong>Bethacast (Podcast):</strong> Responsável pela edição e finalização de episódios sob demanda (até 2 por semana em períodos de gravação), incluindo viagem a trabalho para outro estado pelo projeto.",
+        exp1_b3: "<strong>Cobertura de Eventos &amp; Fotografia:</strong> Registros fotográficos e audiovisuais de eventos internos e externos, incluindo operação solo em tempo real (captação, edição ágil e publicação imediata).",
+        exp1_b4: "<strong>Design Gráfico &amp; Nova Marca:</strong> Criação e desdobramento de carrosséis, banners, thumbnails, apresentações corporativas e flyers em Photoshop e Illustrator, além de participação direta na entrega da nova marca da empresa.",
+        exp1_b5: "<strong>Entrega em Prazo Recorde:</strong> Execução completa de projeto audiovisual inovador — da captação e edição à criação de trilha sonora original — sob prazo reduzido.",
+        exp2_role: "Jovem Aprendiz — Apoio Criativo & Administrativo",
+        exp2_date: "Abr 2015 – Set 2017",
+        exp2_b1: "Apoio às rotinas administrativas e demandas de comunicação interna/externa, integrando formação prática e teórica em parceria com o SENAI.",
+        hon_title: "★ Menção Honrosa — Outras Vivências",
+        hon_riachuelo: "<strong>Riachuelo</strong> (Nov 2024 – Fev 2025) — Atendimento ao público e relacionamento com clientes, fortalecendo comunicação e escuta ativa.",
+        hon_cristal: "<strong>Cristal Copo</strong> (Fev 2018 – Out 2024) — Rotinas de produção, logística e apoio em televendas, construindo disciplina, organização e trabalho em equipe.",
+        skills_heading: "Ferramentas & Habilidades",
+        sk_design: "Design Gráfico",
+        sk_brand: "Identidade Visual",
+        sk_social: "Carrosséis & Banners",
+        sk_decks: "Apresentações",
+        sk_av: "Audiovisual & Vídeo",
+        sk_capcut: "CapCut (Avançado)",
+        sk_pr: "Premiere (Básico)",
+        sk_ae: "After Effects (Básico)",
+        sk_ev: "Eventos em Tempo Real",
+        sk_pod: "Edição de Podcasts",
+        sk_photo: "Fotografia de Eventos",
+        edu_heading: "Formação",
+        edu1_title: "Técnico em Administração",
+        edu1_date: "Fev 2023 – Jul 2024",
+        edu_hon: "<strong>Menção honrosa:</strong> Técnico em Massoterapia — UNESC (2021 – 2022).<br /><strong>Próximo passo:</strong> Direcionamento acadêmico para Graduação em Design.",
+        info_heading: "Informações Adicionais",
+        info_lang: "<strong>Idiomas:</strong> Português (Nativo) • Inglês (Intermediário)",
+        info_loc: "<strong>Localização:</strong> Içara – SC (Disponibilidade para mudança)",
+        contact_title: "Vamos criar algo juntos?",
+        contact_desc: "Estou aberto a oportunidades em Design Gráfico, Audiovisual e Edição de Vídeo — presencial (com disponibilidade para mudança), híbrido ou remoto.",
+        footer_note: "Design & Audiovisual."
+      },
+      en: {
+        nav_portfolio: "Portfolio",
+        nav_resume: "Resume",
+        nav_contact: "Contact",
+        btn_pdf: "↓ Download PDF",
+        hero_status: "Open to new opportunities • Open to relocation",
+        hero_role: "Graphic Design • Audiovisual & Video Editing",
+        hero_bio: "Creative professional with hands-on experience in video production, graphic design, and real-time event coverage. Working end-to-end from shooting to post-production, podcast editing, and brand-aligned digital assets — blending minimalist aesthetics, agility, and a Design-first mindset.",
+        hero_relocate: "(Open to relocation)",
+        cta_portfolio: "View Portfolio",
+        cta_pdf: "PDF Resume",
+        photo_title: "Your real photo here",
+        photo_hint: "Replace in code with foto-ray.jpg",
+        photo_caption: "Design & Audiovisual",
+        port_eyebrow: "Visual Showcase",
+        port_title: "Selected Portfolio",
+        port_subtitle: "Audiovisual, event coverage, and graphic design projects created at Betha Sistemas alongside personal work.",
+        filter_all: "All",
+        filter_av: "Audiovisual",
+        filter_design: "Design",
+        tag_av: "Audiovisual",
+        tag_design: "Design",
+        tag_nda: "🔒 Confidential (NDA)",
+        ph_bethacast: "Bethacast playlist cover / preview",
+        p1_title: "Bethacast — Corporate Podcast",
+        p1_desc: "Led editing and post-production for full episodes and short clips of Betha Sistemas' official podcast, including out-of-state on-location production.",
+        tool_audio: "Audio Editing",
+        link_playlist: "Watch full playlist ↗",
+        ph_reels: "Reels / Institutional video thumbnail",
+        p2_title: "Reels, Campaigns & Brand Videos",
+        p2_desc: "Shooting, script support, and post-production for short-form social videos and digital campaigns on Instagram and YouTube with dynamic pacing.",
+        link_watch: "Watch selection ↗",
+        ph_events: "Space for event photography (incl. CEO)",
+        p3_title: "Event Coverage & Photography (Real-Time)",
+        p3_desc: "Photo and video coverage for internal and external corporate events — including executive photography and solo real-time production (shooting, fast editing, and live publishing).",
+        tool_photo: "Photography",
+        tool_capture: "Solo Coverage",
+        link_gallery: "Gallery updating soon ↗",
+        status_soon: "Coming soon",
+        ph_social: "Carousels & rebrand visual assets mockup",
+        p4_title: "Rebrand & Social Media Design",
+        p4_desc: "Direct involvement in rolling out Betha Sistemas' new brand identity and designing carousels, banners, and thumbnails aligned with brand guidelines.",
+        link_behance: "View on Behance ↗",
+        ph_decks: "Corporate decks, banners & flyers preview",
+        p5_title: "Corporate Presentations & Graphic Assets",
+        p5_desc: "Design of institutional slide decks, flyer adaptations, and digital/offline visual assets crafted from creative briefs.",
+        tool_layout: "Layout Design",
+        ph_nda_title: "Innovative Internal Initiative",
+        ph_nda_sub: "Protected material • Details in interview",
+        p6_title: "Innovative Audiovisual Project in Record Time",
+        p6_desc: "End-to-end execution of an innovative project under an ultra-tight deadline — covering shooting, full video editing, and original soundtrack creation. Due to confidentiality, the video cannot be publicly shared, but I am happy to walk through the creative process in an interview.",
+        tool_direction: "Shooting & Editing",
+        tool_soundtrack: "Original Soundtrack",
+        tool_fast: "Record Turnaround",
+        nda_footer: "🔒 Not publicly displayed • Available to discuss",
+        cv_eyebrow: "Background",
+        cv_title: "Resume",
+        btn_print: "Print / Save as PDF",
+        exp_heading: "Featured Experience",
+        exp1_role: "Audiovisual Production & Graphic Design",
+        exp1_dept: "(Communications & Creative Team)",
+        exp1_date: "Mar 2025 – Nov 2026",
+        exp1_b1: "<strong>Video Production &amp; Editing:</strong> Shooting, script support, and post-production for institutional videos, digital campaigns, and Reels (averaging 1–2 videos per week).",
+        exp1_b2: "<strong>Bethacast (Podcast):</strong> Owned editing and final delivery of on-demand corporate podcast episodes (up to 2 per week during recording cycles), including out-of-state business travel.",
+        exp1_b3: "<strong>Event Coverage &amp; Photography:</strong> Photo and video coverage of internal and external events, including solo real-time execution (shooting, rapid editing, and live posting).",
+        exp1_b4: "<strong>Graphic Design &amp; Rebrand:</strong> Created and adapted carousels, banners, thumbnails, corporate decks, and flyers in Photoshop and Illustrator, plus direct participation in the company's rebrand rollout.",
+        exp1_b5: "<strong>Record-Time Delivery:</strong> Delivered an innovative end-to-end audiovisual project — from filming and editing to composing an original soundtrack — under a tight deadline.",
+        exp2_role: "Apprentice — Creative & Administrative Support",
+        exp2_date: "Apr 2015 – Sep 2017",
+        exp2_b1: "Supported administrative routines and internal/external communications demands, combining hands-on practice with technical training via SENAI.",
+        hon_title: "★ Honorable Mention — Earlier Experience",
+        hon_riachuelo: "<strong>Riachuelo</strong> (Nov 2024 – Feb 2025) — Customer service and client relations, strengthening communication and active listening.",
+        hon_cristal: "<strong>Cristal Copo</strong> (Feb 2018 – Oct 2024) — Production routines, logistics, and sales support, building discipline, organization, and teamwork.",
+        skills_heading: "Tools & Skills",
+        sk_design: "Graphic Design",
+        sk_brand: "Brand Identity",
+        sk_social: "Carousels & Banners",
+        sk_decks: "Presentations",
+        sk_av: "Audiovisual & Video",
+        sk_capcut: "CapCut (Advanced)",
+        sk_pr: "Premiere (Basic)",
+        sk_ae: "After Effects (Basic)",
+        sk_ev: "Real-Time Events",
+        sk_pod: "Podcast Editing",
+        sk_photo: "Event Photography",
+        edu_heading: "Education",
+        edu1_title: "Technical Degree in Business Administration",
+        edu1_date: "Feb 2023 – Jul 2024",
+        edu_hon: "<strong>Honorable mention:</strong> Technical Degree in Massage Therapy — UNESC (2021 – 2022).<br /><strong>Next step:</strong> Pursuing a Bachelor's degree in Design.",
+        info_heading: "Additional Information",
+        info_lang: "<strong>Languages:</strong> Portuguese (Native) • English (Intermediate)",
+        info_loc: "<strong>Location:</strong> Içara, SC – Brazil (Open to relocation)",
+        contact_title: "Let's create something together?",
+        contact_desc: "Open to opportunities in Graphic Design, Audiovisual, and Video Editing — on-site (open to relocation), hybrid, or remote.",
+        footer_note: "Design & Audiovisual."
+      }
+    };
+
+    function setLang(lang) {
+      document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (translations[lang][key]) {
+          el.innerHTML = translations[lang][key];
+        }
+      });
+    }
+  </script>
+</body>
+</html>
